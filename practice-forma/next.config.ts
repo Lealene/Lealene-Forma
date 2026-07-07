@@ -62,8 +62,8 @@ const nextConfig: NextConfig = {
       },
     ],
 
-    // ⚠️ keep false unless debugging
-    dangerouslyAllowLocalIP: false,
+    
+    dangerouslyAllowLocalIP: true,
   },
 };
 
