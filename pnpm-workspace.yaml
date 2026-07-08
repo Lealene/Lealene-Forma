@@ -1,6 +1,5 @@
 packages:
-  - "practice-forma"
-  - "forma-cms"
+  - "apps/*"
 allowBuilds:
   '@swc/core': true
   better-sqlite3: true
