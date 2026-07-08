@@ -1,0 +1,20 @@
+{
+  "name": "forma",
+  "private": true,
+  "packageManager": "pnpm@11.10.0",
+
+  "scripts": {
+    "dev:web": "pnpm --filter @forma/web dev",
+    "dev:cms": "pnpm --filter @forma/cms develop",
+
+    "build": "pnpm -r build",
+
+    "lint": "pnpm -r lint",
+
+    "typecheck": "pnpm -r typecheck",
+
+    "db:up": "docker compose up -d",
+
+    "db:down": "docker compose down"
+  }
+}
