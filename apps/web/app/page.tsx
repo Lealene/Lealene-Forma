@@ -8,6 +8,8 @@ import ScrollReveal from "@/components/ScrollReveal";
 import Editorial from "@/components/Editorial";
 import Newsletter from "@/components/Newsletter";
 
+import type { Product, Category } from "@/types/product";
+
 import {
   getProducts,
   getCategories,
@@ -37,8 +39,29 @@ export default async function Home({ searchParams }: HomeProps) {
       : undefined;
 
   // Fetch data
-  const products = await getProducts();
-  const categories = await getCategories();
+  let products: Product[] = [];
+  let categories: Category[] = [];
+
+  try {
+    products = await getProducts();
+    categories = await getCategories();
+  } catch (error) {
+    console.error("Failed to load CMS data:", error);
+
+    return (
+      <main className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-semibold">
+            CMS Unavailable
+          </h1>
+          <p className="mt-2 text-gray-600">
+            We couldn&apos;t load the product catalog.
+            Please try again later.
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   // Hero product
   const firstProduct = products.length > 0 ? products[0] : undefined;

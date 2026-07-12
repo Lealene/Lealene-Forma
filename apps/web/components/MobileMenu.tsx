@@ -21,12 +21,21 @@ export default function MobileMenu({
 
   return (
     <div className="md:hidden">
-      <button onClick={() => setOpen(!open)} className="text-foreground">
+      <button
+          onClick={() => setOpen(!open)}
+          className="text-foreground"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
         {open ? <X size={24} /> : <Menu size={24} />}
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 right-0 bg-background border-b border-gray-200 py-4 px-4 sm:px-8 flex flex-col gap-4">
+        <div
+          id="mobile-navigation"
+          className="absolute top-full left-0 right-0 bg-background border-b border-gray-200 py-4 px-4 sm:px-8 flex flex-col gap-4"
+        >
           {categories.map((category) => {
             const isActive = activeCategorySlug === category.slug;
             return (

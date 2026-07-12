@@ -73,7 +73,14 @@ export default function Navbar({
 
           {/* Actions */}
           <div className="flex items-center gap-4 sm:gap-5">
-            <Search size={20} />
+            <button
+              type="button"
+              aria-label="Search products (coming soon)"
+              title="Search coming soon"
+              className="text-gray-500 transition hover:text-foreground focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded"
+            >
+              <Search size={20} />
+            </button>
 
             <CartCounter />
 

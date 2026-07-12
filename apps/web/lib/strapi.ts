@@ -1,8 +1,8 @@
 import { Product, Category, ProductImage } from "@/types/product";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL ||
+const STRAPI_API_URL =
   process.env.STRAPI_URL ||
+  process.env.NEXT_PUBLIC_STRAPI_URL ||
   "http://localhost:1337";
 
 /* -------------------------------------------------------------------------- */
@@ -10,19 +10,15 @@ const API_URL =
 /* -------------------------------------------------------------------------- */
 
 async function safeFetch(url: string) {
-  try {
-    const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url, {
+    next: { revalidate: 60 },
+  });
 
-    if (!res.ok) {
-      console.error("API Error:", res.status, url);
-      return null;
-    }
-
-    return await res.json();
-  } catch (err) {
-    console.error("Fetch failed:", url, err);
-    return null;
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${url}: ${res.status}`);
   }
+
+  return res.json();
 }
 
 /* -------------------------------------------------------------------------- */
@@ -76,7 +72,7 @@ function absoluteUrl(url?: string): string {
 
   if (url.startsWith("http")) return url;
 
-  return `${API_URL}${url}`;
+  return `${STRAPI_API_URL}${url}`;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -117,7 +113,7 @@ function normalizeDescription(
 
 /* -------------------------------------------------------------------------- */
 
-function mapCategory(category: StrapiCategory): Category {
+export function mapCategory(category: StrapiCategory): Category {
   return {
     id: category.id,
     documentId: category.documentId,
@@ -129,7 +125,7 @@ function mapCategory(category: StrapiCategory): Category {
 
 /* -------------------------------------------------------------------------- */
 
-function mapProduct(product: StrapiProduct): Product {
+export function mapProduct(product: StrapiProduct): Product {
   return {
     id: product.id,
     documentId: product.documentId,
@@ -150,7 +146,7 @@ function mapProduct(product: StrapiProduct): Product {
 
 export async function getProducts(): Promise<Product[]> {
   const json = await safeFetch(
-    `${API_URL}/api/products?populate=*`
+    `${STRAPI_API_URL}/api/products?populate=*`
   );
 
   if (!json?.data) return [];
@@ -164,7 +160,7 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function getCategories(): Promise<Category[]> {
   const json = await safeFetch(
-    `${API_URL}/api/categories?populate=*`
+    `${STRAPI_API_URL}/api/categories?populate=*`
   );
 
   if (!json?.data) return [];
@@ -206,7 +202,7 @@ export async function getProduct(
   slug: string
 ): Promise<Product | undefined> {
   const json = await safeFetch(
-    `${API_URL}/api/products?filters[slug][$eq]=${encodeURIComponent(
+    `${STRAPI_API_URL}/api/products?filters[slug][$eq]=${encodeURIComponent(
       slug
     )}&populate=*`
   );

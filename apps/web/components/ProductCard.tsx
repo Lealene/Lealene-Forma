@@ -37,6 +37,13 @@ export default function ProductCard({
 
       <div
         onClick={() => open(product, collection)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            open(product, collection);
+          }
+        }}
+        role="button"
+        tabIndex={0}
         className="relative aspect-[4/3] cursor-pointer overflow-hidden bg-gray-100"
       >
         {image ? (
@@ -54,11 +61,12 @@ export default function ProductCard({
 
         <button
           onClick={handleAdd}
+          aria-label={`Add ${product.title} to cart`}
           className={`absolute bottom-0 left-0 right-0 py-3 font-medium transition
           ${
             added
               ? "bg-green-600 text-white"
-              : "translate-y-full bg-black text-white group-hover:translate-y-0"
+              : "bg-black text-white"
           }`}
         >
           {added ? "Added ✓" : "Add to Cart"}

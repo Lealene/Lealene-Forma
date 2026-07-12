@@ -36,7 +36,7 @@ export const stats: Stat[] = [
 ];
 
 export const editorialImage: string =
-  "https://tse4.mm.bing.net/th/id/OIP.q3Uwh4YBitRE5XDwBithMAHaD2?r=0&rs=1&pid=ImgDetMain&o=7&rm=3";
+  "https://images.unsplash.com/photo-1611486212557-88be5ff6f941?q=80&w=2070&auto=format&fit=crop";
 
 export const footerColumns: FooterColumn[] = [
   {

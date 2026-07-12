@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const STRAPI_URL =
@@ -17,12 +18,12 @@ const strapiHostname = getHostname(STRAPI_URL);
 
 const nextConfig: NextConfig = {
   turbopack: {
-    root: __dirname,
+    // Workspace root (Forma/)
+    root: path.join(__dirname, "../.."),
   },
 
   images: {
     remotePatterns: [
-      // Primary Strapi (dynamic but stable hostname)
       {
         protocol: "http",
         hostname: strapiHostname,
@@ -34,36 +35,25 @@ const nextConfig: NextConfig = {
         hostname: strapiHostname,
         pathname: "/uploads/**",
       },
-
-      // Local dev fallback (non-docker)
       {
         protocol: "http",
         hostname: "localhost",
         port: "1337",
         pathname: "/uploads/**",
       },
-
-      // Docker internal (only if needed)
       {
         protocol: "http",
         hostname: "host.docker.internal",
         port: "1337",
         pathname: "/uploads/**",
       },
-
-      // External image sources
       {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
-      {
-        protocol: "https",
-        hostname: "tse4.mm.bing.net",
-      },
-    ],
 
-    
-    dangerouslyAllowLocalIP: true,
+    ],
+    dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
   },
 };
 
